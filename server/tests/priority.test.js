@@ -17,7 +17,9 @@ const scoreOf = (quantity, dueDate) => {
 
 test.each([
   ['due today with full volume', 1000, '2027-01-10', 100],
-  ['overdue scores the same urgency as due today', 1000, '2026-12-01', 100],
+   ['1 day overdue adds 5 points', 100, '2027-01-09', 78],
+  ['4 days overdue adds 20 points', 100, '2027-01-06', 93],
+  ['the total stops at 100', 1000, '2026-12-01', 100],
   ['halfway to the 30-day horizon, half volume', 500, '2027-01-25', 50],
   ['far away and small', 1, '2027-12-31', 0],
   ['volume points stop growing at 1,000 units', 50_000, '2027-12-31', 30],
