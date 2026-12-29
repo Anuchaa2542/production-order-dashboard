@@ -153,7 +153,7 @@ npm test
 
 | Suite | What it covers |
 |---|---|
-| **Backend, 39 tests (Jest)** | Order creation and validation, status rules, stale updates, listing, priority score, tokens, sign-in limit, time zones |
+| **Backend, 41 tests (Jest)** | Order creation and validation, status rules, stale updates, listing, priority score, tokens, sign-in limit, time zones |
 | **Frontend, 11 tests (Vitest)** | Order table, confirmation before completing, form errors, slow search responses, reload after a conflict |
 
 **Strategy.** Most backend tests send real HTTP requests to the app with an in-memory SQLite database. They check validation, rules and SQL together, and still run in about a second. "Today" is passed in as a fixed date, so tests give the same result on any day. Frontend tests focus on behaviour that is easy to break: what the user sees, and what happens when the server is slow or says no.
@@ -195,4 +195,16 @@ This means "go ahead and build the project". Claude already had the full pre-tas
 - `npm run dev` crashed when there was no `.env` file, because Node's watch mode tried to watch the missing file. The app now loads `.env` itself.
 - A default security header would have stopped Safari from loading the app over plain `http://localhost`, so it was turned off.
 
-**How I used it:** as the starting point for this submission. I have not changed the generated code by hand so far. Any later commits are my own follow-up work and will be described here.
+**How I used it:** as the starting point for this submission. My follow-up change is described below.
+
+### 2. Overdue orders rank higher
+
+**Prompt** (original in Thai):
+
+> ให้แก้ตรงไหนบรรทัดใน ใน ไหน ก๊อปมาเลย เดะไปแก้
+
+This means "tell me which lines to change and I will make the edit".
+
+**Output:** Claude pointed out that late orders earned no extra points, and suggested the code and tests for 5 points per day overdue.
+
+**How I used it:** I applied the change to the scoring rule, the SQL and the tests myself.
