@@ -3,11 +3,12 @@ const { PRIORITY } = require('./order.rules');
 // The score depends on today's date, so it is computed when read instead of being stored.
 // It lives in SQL so the database can sort and paginate by it.
 const PRIORITY_SQL = `
-  CASE WHEN status = 'Completed' THEN 0 ELSE CAST(ROUND(
+    CASE WHEN status = 'Completed' THEN 0 ELSE CAST(ROUND(MIN(100,
     ${PRIORITY.urgencyPoints}.0 * (1 - MIN(MAX(julianday(due_date) - julianday(@today), 0),
       ${PRIORITY.horizonDays}) / ${PRIORITY.horizonDays}.0)
     + ${PRIORITY.volumePoints}.0 * MIN(quantity, ${PRIORITY.fullVolume}) / ${PRIORITY.fullVolume}.0
-  ) AS INTEGER) END`;
+    + MAX(julianday(@today) - julianday(due_date), 0) * ${PRIORITY.overduePointsPerDay}
+  )) AS INTEGER) END`;
 
 const COLUMNS = `
   id,
