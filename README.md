@@ -108,7 +108,7 @@ Each layer has one job. The service does not know about HTTP or SQL, so replacin
 | **`helmet`, `express-rate-limit`** | Security headers, and a limit on password guessing. |
 | **Jest and Vitest** | The brief suggests Jest for the backend. Vitest shares the Vite config, so it needs no separate setup for Vue files. |
 
-**Priority score.** Each open order gets 0 to 100 points: up to 70 for urgency (rising over the last 30 days before the due date) and up to 30 for quantity (full points at 1,000 units). It is a fixed rule, not a trained model, so a manager can always see why an order ranks high. One limit: a small overdue order can rank below a large order due soon, because overdue orders earn no extra points. The weights are in `order.rules.js`.
+**Priority score.** Each open order gets 0 to 100 points: up to 70 for urgency (rising over the last 30 days before the due date), up to 30 for quantity (full points at 1,000 units), and 5 more for each day overdue. The total stops at 100. It is a fixed rule, not a trained model, so a manager can always see why an order ranks high. The weights are in `order.rules.js`.
 
 **Two managers, one order.** A status change only succeeds if the order still has the status the server just read. Otherwise the API returns 409 and the dashboard reloads the list.
 
